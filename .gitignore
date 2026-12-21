@@ -1,0 +1,6 @@
+output/
+data/
+*.csv
+*.zip
+__pycache__/
+.venv/
