@@ -1,0 +1,174 @@
+[
+  {
+    "number": 1,
+    "question": "Clean delivered orders (all 16 weeks)",
+    "sql": "SELECT COUNT(*) AS delivered_orders FROM orders;",
+    "rows": [
+      {
+        "delivered_orders": 316981
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "question": "Net GMV by city since launch, ranked",
+    "sql": "SELECT RANK() OVER (ORDER BY SUM(net_gmv) DESC) AS rank,\n       city, ROUND(SUM(net_gmv), 2) AS net_gmv_inr\nFROM post_launch_orders\nGROUP BY city ORDER BY rank, city;",
+    "rows": [
+      {
+        "rank": 1,
+        "city": "Bengaluru",
+        "net_gmv_inr": 32123771.74
+      },
+      {
+        "rank": 2,
+        "city": "Mumbai",
+        "net_gmv_inr": 29164027.49
+      },
+      {
+        "rank": 3,
+        "city": "Gurugram",
+        "net_gmv_inr": 17017372.66
+      },
+      {
+        "rank": 4,
+        "city": "Hyderabad",
+        "net_gmv_inr": 16815852.52
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "question": "Share of orders since launch that are night",
+    "sql": "SELECT SUM(CASE WHEN hour_band = 'night' THEN 1 ELSE 0 END) AS night_orders,\n       COUNT(*) AS all_orders,\n       ROUND(100.0 * SUM(CASE WHEN hour_band = 'night' THEN 1 ELSE 0 END)\n             / NULLIF(COUNT(*), 0), 4) AS night_share_pct\nFROM post_launch_orders;",
+    "rows": [
+      {
+        "night_orders": 29343,
+        "all_orders": 173726,
+        "night_share_pct": 16.8904
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "question": "Average GMV per order by hour band",
+    "sql": "SELECT hour_band, ROUND(AVG(gmv), 2) AS aov_inr\nFROM post_launch_orders GROUP BY hour_band ORDER BY hour_band;",
+    "rows": [
+      {
+        "hour_band": "day",
+        "aov_inr": 575.3
+      },
+      {
+        "hour_band": "night",
+        "aov_inr": 475.08
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "question": "On-time percentage by hour band",
+    "sql": "SELECT hour_band,\n       ROUND(100.0 * AVG(CASE WHEN delivered_minutes <= promised_minutes\n                              THEN 1.0 ELSE 0.0 END), 4) AS on_time_pct\nFROM post_launch_orders GROUP BY hour_band ORDER BY hour_band;",
+    "rows": [
+      {
+        "hour_band": "day",
+        "on_time_pct": 66.584
+      },
+      {
+        "hour_band": "night",
+        "on_time_pct": 80.3122
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "question": "Contribution margin per order including all enabled store nights",
+    "sql": "SELECT hour_band, orders, ROUND(contribution_margin, 2) AS total_margin_inr,\n       ROUND(margin_per_order, 2) AS margin_per_order_inr\nFROM unit_economics_band ORDER BY hour_band;",
+    "rows": [
+      {
+        "hour_band": "day",
+        "orders": 144383,
+        "total_margin_inr": 14030313.76,
+        "margin_per_order_inr": 97.17
+      },
+      {
+        "hour_band": "night",
+        "orders": 29343,
+        "total_margin_inr": -631513.43,
+        "margin_per_order_inr": -21.52
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "question": "City with worst night contribution margin per order",
+    "sql": "SELECT city, ROUND(margin_per_order, 2) AS margin_per_order_inr\nFROM unit_economics_city WHERE hour_band = 'night' AND orders > 0\nORDER BY margin_per_order, city LIMIT 1;",
+    "rows": [
+      {
+        "city": "Hyderabad",
+        "margin_per_order_inr": -52.14
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "question": "Night repeat rate (2+ orders among customers with at least one)",
+    "sql": "WITH customer_counts AS (\n    SELECT customer_id, COUNT(*) AS night_orders\n    FROM post_launch_orders WHERE hour_band = 'night' GROUP BY customer_id\n)\nSELECT COUNT(*) AS night_customers,\n       SUM(CASE WHEN night_orders >= 2 THEN 1 ELSE 0 END) AS repeat_customers,\n       ROUND(100.0 * AVG(CASE WHEN night_orders >= 2 THEN 1.0 ELSE 0.0 END), 4)\n          AS repeat_pct\nFROM customer_counts;",
+    "rows": [
+      {
+        "night_customers": 8968,
+        "repeat_customers": 7687,
+        "repeat_pct": 85.7159
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "question": "Refunded GMV percentage by hour band",
+    "sql": "SELECT hour_band, ROUND(100.0 * SUM(refund_amount) / NULLIF(SUM(gmv), 0), 4)\n       AS refund_pct\nFROM post_launch_orders GROUP BY hour_band ORDER BY hour_band;",
+    "rows": [
+      {
+        "hour_band": "day",
+        "refund_pct": 1.8104
+      },
+      {
+        "hour_band": "night",
+        "refund_pct": 2.7188
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "question": "Duplicate extra rows removed (raw order IDs including refund IDs)",
+    "sql": "SELECT COUNT(*) - COUNT(DISTINCT order_id) AS duplicate_rows_removed\nFROM raw_order_keys;",
+    "rows": [
+      {
+        "duplicate_rows_removed": 3702
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "question": "Raw UTC timestamp rows (before duplicates or tests are removed)",
+    "sql": "SELECT COUNT(*) AS raw_utc_rows\nFROM raw_order_keys WHERE SUBSTR(created_at, -1) = 'Z';",
+    "rows": [
+      {
+        "raw_utc_rows": 102224
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "question": "Night orders per assigned user (including users with zero orders) and lift",
+    "sql": "WITH customer_counts AS (\n    SELECT customer_id, COUNT(*) AS night_orders\n    FROM post_launch_orders WHERE hour_band = 'night' GROUP BY customer_id\n), groups AS (\n    SELECT a.experiment_group, COUNT(*) AS users,\n           SUM(COALESCE(n.night_orders, 0)) AS night_orders,\n           AVG(COALESCE(n.night_orders, 0)) AS orders_per_user\n    FROM assignments a LEFT JOIN customer_counts n USING (customer_id)\n    GROUP BY a.experiment_group\n)\nSELECT f.users AS free_users, f.night_orders AS free_night_orders,\n       ROUND(f.orders_per_user, 6) AS free_orders_per_user,\n       c.users AS control_users, c.night_orders AS control_night_orders,\n       ROUND(c.orders_per_user, 6) AS control_orders_per_user,\n       ROUND(100.0 * (f.orders_per_user / NULLIF(c.orders_per_user, 0) - 1), 4)\n         AS lift_pct\nFROM groups f CROSS JOIN groups c\nWHERE f.experiment_group = 'free_delivery' AND c.experiment_group = 'control';",
+    "rows": [
+      {
+        "free_users": 21098,
+        "free_night_orders": 15754,
+        "free_orders_per_user": 0.746706,
+        "control_users": 20902,
+        "control_night_orders": 13589,
+        "control_orders_per_user": 0.650129,
+        "lift_pct": 14.855
+      }
+    ]
+  }
+]

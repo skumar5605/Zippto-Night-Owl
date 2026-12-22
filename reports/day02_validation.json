@@ -1,0 +1,13 @@
+{
+  "sql_questions_cross_checked": 12,
+  "city_band_rows_cross_checked": 8,
+  "duplicate_count_reconciled": true,
+  "utc_count_reconciled": true,
+  "real_store_nights": 896,
+  "real_zero_order_nights": 0,
+  "total_night_store_cost_inr": 2060800.0,
+  "synthetic_deleted_order_count": 55,
+  "synthetic_zero_night_cost_retained_inr": 2300.0,
+  "synthetic_test_rolled_back": true,
+  "passed": true
+}

@@ -1,0 +1,190 @@
+{
+  "city": [
+    {
+      "city": "Bengaluru",
+      "hour_band": "day",
+      "orders": 48679,
+      "gmv": 27962302.45,
+      "refunds": 511351.8,
+      "net_gmv": 27450950.65,
+      "discounts": 569550.8,
+      "delivery_fees": 730185.0,
+      "net_revenue": 6756590.363,
+      "rider_cost": 1694742.0,
+      "packaging_cost": 340753.0,
+      "store_cost": 0.0,
+      "contribution_margin": 4721095.363,
+      "margin_per_order": 96.9842306333
+    },
+    {
+      "city": "Bengaluru",
+      "hour_band": "night",
+      "orders": 10070,
+      "gmv": 4806626.25,
+      "refunds": 133805.16,
+      "net_gmv": 4672821.09,
+      "discounts": 108174.99,
+      "delivery_fees": 118275.0,
+      "net_revenue": 1151934.2772,
+      "rider_cost": 584060.0,
+      "packaging_cost": 70490.0,
+      "store_cost": 515200.0,
+      "contribution_margin": -17815.7228000001,
+      "margin_per_order": -1.7691879643
+    },
+    {
+      "city": "Gurugram",
+      "hour_band": "day",
+      "orders": 25770,
+      "gmv": 14882048.36,
+      "refunds": 266830.85,
+      "net_gmv": 14615217.51,
+      "discounts": 306093.25,
+      "delivery_fees": 386550.0,
+      "net_revenue": 3593260.1242,
+      "rider_cost": 897068.0,
+      "packaging_cost": 180390.0,
+      "store_cost": 0.0,
+      "contribution_margin": 2515802.1242,
+      "margin_per_order": 97.6252279472
+    },
+    {
+      "city": "Gurugram",
+      "hour_band": "night",
+      "orders": 5239,
+      "gmv": 2469618.56,
+      "refunds": 67463.41,
+      "net_gmv": 2402155.15,
+      "discounts": 57209.25,
+      "delivery_fees": 59625.0,
+      "net_revenue": 590355.0482,
+      "rider_cost": 303862.0,
+      "packaging_cost": 36673.0,
+      "store_cost": 515200.0,
+      "contribution_margin": -265379.9518,
+      "margin_per_order": -50.6546958962
+    },
+    {
+      "city": "Hyderabad",
+      "hour_band": "day",
+      "orders": 25581,
+      "gmv": 14712791.02,
+      "refunds": 258966.2,
+      "net_gmv": 14453824.82,
+      "discounts": 301868.26,
+      "delivery_fees": 383715.0,
+      "net_revenue": 3554118.0072,
+      "rider_cost": 890202.0,
+      "packaging_cost": 179067.0,
+      "store_cost": 0.0,
+      "contribution_margin": 2484849.0072,
+      "margin_per_order": 97.1365078457
+    },
+    {
+      "city": "Hyderabad",
+      "hour_band": "night",
+      "orders": 5061,
+      "gmv": 2420228.8,
+      "refunds": 58201.1,
+      "net_gmv": 2362027.7,
+      "discounts": 56052.32,
+      "delivery_fees": 60150.0,
+      "net_revenue": 580268.8256,
+      "rider_cost": 293538.0,
+      "packaging_cost": 35427.0,
+      "store_cost": 515200.0,
+      "contribution_margin": -263896.1744,
+      "margin_per_order": -52.1430891919
+    },
+    {
+      "city": "Mumbai",
+      "hour_band": "day",
+      "orders": 44353,
+      "gmv": 25506509.35,
+      "refunds": 466633.9,
+      "net_gmv": 25039875.45,
+      "discounts": 515594.51,
+      "delivery_fees": 665295.0,
+      "net_revenue": 6163296.2648,
+      "rider_cost": 1544258.0,
+      "packaging_cost": 310471.0,
+      "store_cost": 0.0,
+      "contribution_margin": 4308567.2648,
+      "margin_per_order": 97.1426344283
+    },
+    {
+      "city": "Mumbai",
+      "hour_band": "night",
+      "orders": 8973,
+      "gmv": 4243680.65,
+      "refunds": 119528.61,
+      "net_gmv": 4124152.04,
+      "discounts": 96642.38,
+      "delivery_fees": 101675.0,
+      "net_revenue": 1014023.4194,
+      "rider_cost": 520434.0,
+      "packaging_cost": 62811.0,
+      "store_cost": 515200.0,
+      "contribution_margin": -84421.5806,
+      "margin_per_order": -9.4084008247
+    }
+  ],
+  "band": [
+    {
+      "hour_band": "day",
+      "orders": 144383,
+      "gmv": 83063651.18,
+      "refunds": 1503782.75,
+      "net_gmv": 81559868.42999999,
+      "discounts": 1693106.82,
+      "delivery_fees": 2165745.0,
+      "net_revenue": 20067264.7592,
+      "rider_cost": 5026270.0,
+      "packaging_cost": 1010681.0,
+      "store_cost": 0.0,
+      "contribution_margin": 14030313.7592,
+      "margin_per_order": 97.1742778527
+    },
+    {
+      "hour_band": "night",
+      "orders": 29343,
+      "gmv": 13940154.26,
+      "refunds": 378998.28,
+      "net_gmv": 13561155.98,
+      "discounts": 318078.94,
+      "delivery_fees": 339725.0,
+      "net_revenue": 3336581.5703999996,
+      "rider_cost": 1701894.0,
+      "packaging_cost": 205401.0,
+      "store_cost": 2060800.0,
+      "contribution_margin": -631513.4296000001,
+      "margin_per_order": -21.5217745152
+    }
+  ],
+  "store_nights": [
+    {
+      "city": "Bengaluru",
+      "store_nights": 224,
+      "zero_order_nights": 0,
+      "fixed_cost": 515200.0
+    },
+    {
+      "city": "Gurugram",
+      "store_nights": 224,
+      "zero_order_nights": 0,
+      "fixed_cost": 515200.0
+    },
+    {
+      "city": "Hyderabad",
+      "store_nights": 224,
+      "zero_order_nights": 0,
+      "fixed_cost": 515200.0
+    },
+    {
+      "city": "Mumbai",
+      "store_nights": 224,
+      "zero_order_nights": 0,
+      "fixed_cost": 515200.0
+    }
+  ]
+}
