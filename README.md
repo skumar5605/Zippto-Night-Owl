@@ -37,3 +37,19 @@ The first command reuses Day 1's tested cleaning function (no competing cleaning
 Official net revenue follows the cost sheet: 22% × (GMV − discount) + delivery fee. The separate refund sensitivity scenario is not the official metric. The fixed-cost ledger represents all 896 eligible store-nights, independent of demand. All 12 answers and eight city-band rows matched the independent Pandas calculation; the empty-night simulation passed.
 
 Day 2 development is complete; user reproduction and sign-off remain pending. Experiment testing (M4) begins Day 3. Dashboard, full report and deployment are not complete.
+
+## Day 3 — A/B experiment
+
+After Day 2 creates the private SQLite database, run:
+
+```bash
+python src/analyze_experiment.py path/to/dataset.zip --output output
+python tests/check_experiment.py path/to/dataset.zip output
+```
+
+- [Experiment readout: balance, effects, confidence intervals, novelty](reports/experiment.md)
+- [Day 3 study notes](reports/day03_notes.md)
+- [Independent validation result](reports/day03_validation.json)
+- [User-level SQL](sql/experiment.sql)
+
+All 42,000 assigned customers are retained, including zero-order users. Frequency is the primary endpoint (Q12); secondary and weekly comparisons are exploratory. AOV and margin per order use ratios of group totals with user-clustered uncertainty. The program publishes only aggregate statistics, not user-level rows. Day 3 results and tests pass; student reproduction remains pending. Day 4 is the dashboard.

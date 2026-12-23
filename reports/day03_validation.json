@@ -1,0 +1,13 @@
+{
+  "assigned_users": 42000,
+  "night_orders": 29343,
+  "arm_counts_and_costs_reconciled": true,
+  "randomization_diagnostics_checked": true,
+  "welch_user_effects_cross_checked": 5,
+  "clustered_ratio_effects_cross_checked": 2,
+  "weekly_intervals_cross_checked": 8,
+  "paired_user_novelty_contrast_checked": true,
+  "q12_reconciled": true,
+  "day2_margin_reconciled": true,
+  "passed": true
+}
