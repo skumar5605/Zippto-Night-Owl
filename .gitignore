@@ -8,3 +8,6 @@ __pycache__/
 *.sqlite-wal
 *.sqlite-shm
 *.sqlite-journal
+# Only explicitly generated aggregates are tracked in the public snapshot.
+!dashboard_data/order_summary.csv
+!dashboard_data/repeat_lookup.csv

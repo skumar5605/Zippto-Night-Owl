@@ -1,0 +1,16 @@
+{
+  "sql_slices_cross_checked": 12,
+  "all_repeat_lookup_keys_checked": 1620,
+  "store_drilldown_cross_checked": true,
+  "synthetic_empty_night_cost_retained": true,
+  "aggregate_snapshot_no_order_customer_rider_ids": true,
+  "min_orders_in_nonempty_cube_cell": 55,
+  "streamlit_initial_render": true,
+  "streamlit_filter_cases": 6,
+  "streamlit_store_selection": true,
+  "streamlit_exceptions": 0,
+  "passed": true,
+  "local_http_health": "ok",
+  "browser_visual_inspection": "not performed: Chromium executable unavailable",
+  "public_deployment": "pending"
+}

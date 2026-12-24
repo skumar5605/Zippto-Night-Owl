@@ -53,3 +53,32 @@ python tests/check_experiment.py path/to/dataset.zip output
 - [User-level SQL](sql/experiment.sql)
 
 All 42,000 assigned customers are retained, including zero-order users. Frequency is the primary endpoint (Q12); secondary and weekly comparisons are exploratory. AOV and margin per order use ratios of group totals with user-clustered uncertainty. The program publishes only aggregate statistics, not user-level rows. Day 3 results and tests pass; student reproduction remains pending. Day 4 is the dashboard.
+
+## Day 4 — Interactive Streamlit dashboard
+
+The app works without the original ZIP or a login because it reads a public, aggregate-only snapshot built from the verified private Day 2 SQLite data. No raw orders, customers, riders or database are committed.
+
+```bash
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Operations defaults to night orders across all cities, weeks 9–16 and all experiment groups. Select one city or All, one hour band or All, a contiguous week range, and one group or All. All six operational KPIs, charts, and drill-down tables respect these filters. Store selection narrows only the lower weekly detail. The separate experiment tab explicitly retains the full randomized population so filtered descriptive charts are not confused with the ITT test.
+
+- [Dashboard app](app.py)
+- [Metric functions](src/dashboard_metrics.py)
+- [Aggregate export builder](src/build_dashboard_data.py)
+- [Day 4 notes](reports/day04_notes.md)
+- [Dashboard validation](reports/day04_validation.json)
+
+To regenerate the public snapshot from a private copy of the supplied data:
+
+```bash
+python src/build_economics.py path/to/dataset.zip --output output
+python src/build_dashboard_data.py output/zippto.sqlite
+python tests/check_dashboard.py output/zippto.sqlite
+```
+
+The data snapshot has 704 city/store/week/hour-band/group aggregate records and 1,620 exact repeat-rate lookup rows for the supported filter combinations. By design, no customer/order/rider IDs or raw rows are included. The cost ledger reconciles even if a store-night has no orders; the empty cost is assigned to experiment arms in proportion to their overall assigned-user counts. In the actual data there are no empty store-nights. The dashboard computes weighted ratios from totals (not arithmetic means of rates). Repeat rate is recalculated for the whole filtered slice via the exact lookup.
+
+Day 4: Streamlit AppTest passed initial rendering, six filter scenarios and store drill-down; independent SQL checks passed 12 slices, and local HTTP health returned OK. Public deployment and final submission remain pending. The public app will use the aggregate snapshot rather than requesting or storing the raw data. No public deployment is claimed.

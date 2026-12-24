@@ -1,0 +1,19 @@
+{
+  "period_start": "2026-09-28",
+  "period_end": "2026-11-22",
+  "timezone": "Asia/Kolkata",
+  "weeks": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "cube_rows": 704,
+  "repeat_lookup_rows": 1620,
+  "method": "Aggregated delivered orders only; no customer or order identifiers.",
+  "repeat_definition": "Customers with >=2 orders / customers with >=1 order inside the selected slice."
+}
