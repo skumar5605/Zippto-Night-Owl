@@ -1,0 +1,199 @@
+{
+  "behavior": {
+    "cohorts": [
+      {
+        "cohort": "night_user",
+        "users": 8968,
+        "pre_day_orders": 30975,
+        "post_day_orders": 30842,
+        "pre_day_orders_per_user": 3.4539473684210527,
+        "post_day_orders_per_user": 3.4391168599464765,
+        "change_day_orders_per_user": -0.014830508474576272,
+        "post_day_gmv_per_user": 1976.5446788581623,
+        "post_day_conversion_pct": 86.30686886708297
+      },
+      {
+        "cohort": "no_night_order",
+        "users": 33032,
+        "pre_day_orders": 112280,
+        "post_day_orders": 113541,
+        "pre_day_orders_per_user": 3.399128118188423,
+        "post_day_orders_per_user": 3.437303221118915,
+        "change_day_orders_per_user": 0.038175102930491644,
+        "post_day_gmv_per_user": 1978.0212672559942,
+        "post_day_conversion_pct": 86.61903608621942
+      }
+    ],
+    "post_day_orders_per_user_gap": 0.001813638827561359,
+    "change_gap": -0.05300561140506792,
+    "randomized_exploratory": {
+      "post_day_orders": {
+        "treatment": 3.4539292823964356,
+        "control": 3.421299397186872,
+        "difference": 0.03262988520956345,
+        "ci_low": -0.02597754694935544,
+        "ci_high": 0.09123731736848234,
+        "p_value": 0.2751700305902763,
+        "method": "Welch user-level t"
+      },
+      "day_order_change": {
+        "treatment": 0.04635510474926533,
+        "control": 0.007176346761075495,
+        "difference": 0.03917875798818984,
+        "ci_low": -0.010897633749046863,
+        "ci_high": 0.08925514972542653,
+        "p_value": 0.12516505201197392,
+        "method": "Welch user-level t"
+      },
+      "day_variable_margin": {
+        "treatment": 336.54957241444686,
+        "control": 331.5372155965936,
+        "difference": 5.012356817853231,
+        "ci_low": -1.068732739855517,
+        "ci_high": 11.093446375561978,
+        "p_value": 0.10619852061643004,
+        "method": "Welch user-level t"
+      },
+      "total_variable_margin": {
+        "treatment": 364.3706256043227,
+        "control": 371.8356554683762,
+        "difference": -7.46502986405352,
+        "ci_low": -13.77210549527846,
+        "ci_high": -1.1579542328285806,
+        "p_value": 0.020352544308028533,
+        "method": "Welch user-level t"
+      }
+    },
+    "caveat": "Night-user cohorts are defined using post-launch purchases; differences and changes are descriptive, not causal. Randomized cross-channel effects use all assigned users, nominal secondary tests."
+  },
+  "forecast": {
+    "historical": [
+      {
+        "week": 9,
+        "night_orders": 3946
+      },
+      {
+        "week": 10,
+        "night_orders": 3766
+      },
+      {
+        "week": 11,
+        "night_orders": 3791
+      },
+      {
+        "week": 12,
+        "night_orders": 3560
+      },
+      {
+        "week": 13,
+        "night_orders": 3538
+      },
+      {
+        "week": 14,
+        "night_orders": 3637
+      },
+      {
+        "week": 15,
+        "night_orders": 3567
+      },
+      {
+        "week": 16,
+        "night_orders": 3538
+      }
+    ],
+    "model_comparison": [
+      {
+        "model": "last_week",
+        "validation_mae": 32.0,
+        "validation_rmse": 41.67133307202926,
+        "rolling_one_step_mae": 90.2,
+        "validation_predictions": [
+          3560.0,
+          3560.0,
+          3560.0,
+          3560.0
+        ],
+        "validation_errors": [
+          -22.0,
+          77.0,
+          7.0,
+          -22.0
+        ]
+      },
+      {
+        "model": "mean_last_three",
+        "validation_mae": 135.66666666666652,
+        "validation_rmse": 141.569574571814,
+        "rolling_one_step_mae": 100.6666666666667,
+        "validation_predictions": [
+          3705.6666666666665,
+          3705.6666666666665,
+          3705.6666666666665,
+          3705.6666666666665
+        ],
+        "validation_errors": [
+          -167.66666666666652,
+          -68.66666666666652,
+          -138.66666666666652,
+          -167.66666666666652
+        ]
+      },
+      {
+        "model": "linear_trend",
+        "validation_mae": 257.45000000000255,
+        "validation_rmse": 286.3221350157922,
+        "rolling_one_step_mae": 118.38000000000102,
+        "validation_predictions": [
+          3482.4999999999986,
+          3369.199999999998,
+          3255.899999999997,
+          3142.5999999999963
+        ],
+        "validation_errors": [
+          55.500000000001364,
+          267.800000000002,
+          311.1000000000031,
+          395.40000000000373
+        ]
+      }
+    ],
+    "selected_model": "last_week",
+    "scenario_half_width": 77.0,
+    "future": [
+      {
+        "week": 17,
+        "start_date": "2026-11-23",
+        "end_date": "2026-11-29",
+        "forecast_orders": 3538,
+        "scenario_low": 3461,
+        "scenario_high": 3615
+      },
+      {
+        "week": 18,
+        "start_date": "2026-11-30",
+        "end_date": "2026-12-06",
+        "forecast_orders": 3538,
+        "scenario_low": 3461,
+        "scenario_high": 3615
+      },
+      {
+        "week": 19,
+        "start_date": "2026-12-07",
+        "end_date": "2026-12-13",
+        "forecast_orders": 3538,
+        "scenario_low": 3461,
+        "scenario_high": 3615
+      },
+      {
+        "week": 20,
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-20",
+        "forecast_orders": 3538,
+        "scenario_low": 3461,
+        "scenario_high": 3615
+      }
+    ],
+    "total_forecast_orders": 14152,
+    "caveat": "Historical forecast from the dataset cutoff (22 Nov 2026), not a forecast from today's date. Four-week holdout selected the model, not an independent final test. Only eight observations; scenario bounds are historical max-error bands, not 95% prediction intervals."
+  }
+}

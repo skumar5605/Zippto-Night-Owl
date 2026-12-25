@@ -1,0 +1,17 @@
+{
+  "cohort_counts_and_metrics_validated": true,
+  "randomized_cross_channel_effects_checked": 4,
+  "forecast_models_recomputed": 3,
+  "forecast_horizon_and_dates_verified": true,
+  "chat_sql_questions_checked": 4,
+  "chat_other_verified_answers": 4,
+  "chat_refusal_cases": 8,
+  "chat_ui_test_passed": true,
+  "mandatory_dashboard_regression": {
+    "streamlit_initial_render": true,
+    "streamlit_filter_cases": 6,
+    "streamlit_store_selection": true,
+    "streamlit_exceptions": 0
+  },
+  "passed": true
+}

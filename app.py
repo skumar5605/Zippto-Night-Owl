@@ -8,6 +8,7 @@ import streamlit as st
 
 from src.dashboard_metrics import (ALL, filter_orders, get_metrics,
                                    grouped_metrics, load_snapshot)
+from src.ask_data import answer_question, EXAMPLES
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT/"dashboard_data"
@@ -173,7 +174,59 @@ def experiment_view(experiment):
     st.caption("Exploratory weekly comparisons; the decline is compatible with novelty decay, not proof of its cause. AOV and per-order margin ratios use user-clustered uncertainty.")
 
 
+def bonus_view(bonus):
+    st.subheader("Daytime behavior")
+    b=bonus["behavior"]
+    rows=pd.DataFrame(b["cohorts"])
+    n=rows.loc[rows.cohort.eq("night_user")].iloc[0]
+    c=rows.loc[rows.cohort.eq("no_night_order")].iloc[0]
+    a,d=st.columns(2)
+    a.metric("Night users · day orders/user",f"{n.post_day_orders_per_user:.4f}")
+    d.metric("Non-night users · day orders/user",f"{c.post_day_orders_per_user:.4f}")
+    st.caption("Post-launch cohorts; descriptive, not causal. All assigned users are included.")
+    show=rows[["cohort","users","pre_day_orders_per_user","post_day_orders_per_user","change_day_orders_per_user"]].copy()
+    st.dataframe(show,hide_index=True,width="stretch")
+    st.subheader("Night demand forecast")
+    f=bonus["forecast"]
+    st.caption("Forecast from the dataset cutoff (22 Nov 2026), not current live demand. Selected by 4-week validation MAE.")
+    st.metric("Four-week forecast",f"{f['total_forecast_orders']:,} orders")
+    h=pd.DataFrame(f["historical"]).rename(columns={"night_orders":"orders"})
+    h["series"]="Observed"
+    pred=pd.DataFrame(f["future"]).rename(columns={"forecast_orders":"orders"})
+    pred["series"]="Forecast"
+    chart=pd.concat([h[["week","orders","series"]],pred[["week","orders","series"]]])
+    fig=px.line(chart,x="week",y="orders",color="series",markers=True,
+                color_discrete_map={"Observed":"#007F77","Forecast":"#5748B6"},
+                labels={"week":"Dataset week","orders":"Night orders","series":""})
+    fig.add_vline(x=16.5,line_dash="dot",line_color="#8D97A8")
+    fig.update_xaxes(dtick=1)
+    st.plotly_chart(finish(fig),width="stretch",key="bonus_forecast")
+    st.dataframe(pd.DataFrame(f["future"]),hide_index=True,width="stretch")
+    st.caption("Scenario low/high are historical maximum-error bands, not calibrated 95% prediction intervals.")
+
+def ask_view(cube,repeats,experiment,bonus):
+    st.subheader("Ask the data")
+    st.caption("A rule-based, read-only helper for supported business questions, not an LLM. Default scope: all cities, bands, groups, weeks 9–16. It never reads raw data or executes SQL.")
+    with st.expander("Example questions",expanded=True):
+        for example in EXAMPLES:
+            st.markdown("- "+example)
+    if "ask_history" not in st.session_state:
+        st.session_state.ask_history=[]
+    if st.button("Clear conversation",key="clear_ask"):
+        st.session_state.ask_history=[]
+    for role,message in st.session_state.ask_history:
+        with st.chat_message(role):
+            st.markdown(message)
+    if question:=st.chat_input("Ask a supported analytics question",key="ask_input"):
+        answer=answer_question(question,cube,repeats,experiment,bonus)
+        st.session_state.ask_history=(st.session_state.ask_history+[("user",question),("assistant",answer)])[-20:]
+        with st.chat_message("user"):
+            st.markdown(question)
+        with st.chat_message("assistant"):
+            st.markdown(answer)
+
 cube,repeats,experiment=load_data()
+bonus=json.loads((ROOT/"reports/bonus.json").read_text())
 st.title("Zippto Night Owl")
 st.markdown("**Is midnight grocery delivery creating value?**")
 st.caption("Delivered orders since launch · 28 Sep–22 Nov 2026 · IST · INR")
@@ -186,10 +239,15 @@ with st.sidebar:
     st.caption("The four filters apply to the Operations tab, including its KPIs, charts and drill-down.")
     st.divider()
     st.caption("Public aggregate snapshot • No login or raw ZIP needed to run this app.")
-ops,exp=st.tabs(["Operations","Experiment readout"])
+ops,exp,bonus_tab,ask_tab=st.tabs(["Operations","Experiment readout","Bonus analysis","Ask the data"])
 with ops:
     st.markdown(f"**{label(city)} cities**" if city==ALL else f"**{city}**")
     st.caption(f"{label(band)} · Weeks {weeks[0]}–{weeks[1]} · {label(group)} experiment group")
     operations(cube,repeats,city,band,group,weeks)
 with exp:
     experiment_view(experiment)
+
+with bonus_tab:
+    bonus_view(bonus)
+with ask_tab:
+    ask_view(cube,repeats,experiment,bonus)

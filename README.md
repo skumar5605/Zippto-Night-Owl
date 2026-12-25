@@ -82,3 +82,26 @@ python tests/check_dashboard.py output/zippto.sqlite
 The data snapshot has 704 city/store/week/hour-band/group aggregate records and 1,620 exact repeat-rate lookup rows for the supported filter combinations. By design, no customer/order/rider IDs or raw rows are included. The cost ledger reconciles even if a store-night has no orders; the empty cost is assigned to experiment arms in proportion to their overall assigned-user counts. In the actual data there are no empty store-nights. The dashboard computes weighted ratios from totals (not arithmetic means of rates). Repeat rate is recalculated for the whole filtered slice via the exact lookup.
 
 Day 4: Streamlit AppTest passed initial rendering, six filter scenarios and store drill-down; independent SQL checks passed 12 slices, and local HTTP health returned OK. Public deployment and final submission remain pending. The public app will use the aggregate snapshot rather than requesting or storing the raw data. No public deployment is claimed.
+
+## Day 5 — Bonus analyses and ask-the-data helper
+
+After the mandatory dashboard passed, two additional analyses were calculated from the same private database. The dashboard now includes **Bonus analysis** and **Ask the data** tabs. The existing Operations and Experiment tabs are unchanged.
+
+```bash
+python src/analyze_bonus.py output/zippto.sqlite
+python tests/check_bonus.py output/zippto.sqlite
+python -m streamlit run app.py
+```
+
+- [Customer behavior and forecast report](reports/bonus.md)
+- [Day 5 practice and AI verification notes](reports/day05_notes.md)
+- [Bonus validation](reports/day05_validation.json)
+- [User-level cohort SQL](sql/bonus_behavior.sql)
+
+The night-user cohort is defined by observed post-launch night purchases. Daytime orders per assigned user are nearly identical in the two cohorts (3.4391 vs 3.4373); the comparison is descriptive and does not establish a launch effect. Exploratory randomized daytime and combined-margin outcomes are also provided.
+
+The four-week forecast originates at the dataset cutoff (22 Nov 2026), not the current date. Three simple models were compared on a four-week validation horizon, then the winning last-week baseline was refit on all eight observed launch weeks. Scenario bounds use the maximum validation error; they are not a calibrated prediction interval. The forecast is a historical exercise, not actual observed demand for weeks 17–20.
+
+The ask-the-data helper is deliberately a deterministic, rule-based router over verified aggregate metrics, not an LLM. It supports one metric and a defined filter scope, refuses unsupported/ambiguous requests, and never executes arbitrary SQL or accesses raw records. No API key or external AI service is required. It can answer the examples on the app; the competition may award a chatbot bonus differently if it expects a generative model.
+
+The user must personally run and understand the code; independent student sign-off remains pending. Public dashboard deployment and final report are next.
