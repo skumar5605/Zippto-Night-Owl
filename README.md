@@ -115,7 +115,9 @@ The user must personally run and understand the code; independent student sign-o
 All five test suites passed again against the original private dataset. The five analytical JSON outputs matched the previous values exactly; the regenerated dashboard data matched the committed snapshot byte-for-byte. The report includes the answer queries and two genuine AI errors corrected by tests. The student's personal verification is not yet confirmed.
 
 ### Streamlit Community Cloud deployment
-The public repository contains the aggregate-only app and its dependencies, so no dataset upload or API key is needed. Use [Streamlit Community Cloud](https://share.streamlit.io/), connect GitHub, choose `skumar5605/Zippto-Night-Owl`, branch `main`, main file `app.py`, deploy, and confirm the app is public. Copy the actual generated URL only after opening it in a logged-out browser and exercising the filters. Local AppTest and HTTP health succeeded; public deployment is not claimed until the URL is verified.
+**[Live Streamlit dashboard](https://zippto-night-owl-skumar5605.streamlit.app/)**
+
+Deployed from `skumar5605/Zippto-Night-Owl`, branch `main`, main file `app.py`. The app opened successfully in the account-owner browser. Streamlit sharing explicitly showed “Make this app public” enabled. The default night dashboard displayed 29,343 orders, −₹21.52 contribution/order, 85.72% repeat rate and 80.31% on-time delivery; selecting Hyderabad yielded 5,061 orders and −₹52.14/order, matching the report. A separate logged-out/incognito test remains to be completed by the student. No raw data or API key was uploaded.
 
 ### Submission readiness
-Repository and report are prepared; dashboard hosting and independent student review are required before submission. The competition's official answer key is not available, so local validation is not official scoring. Do not publish the raw data.
+Repository, report and hosted dashboard are prepared; logged-out link verification and independent student review are required before submission. The competition's official answer key is not available, so local validation is not official scoring. Do not publish the raw data.
