@@ -105,3 +105,17 @@ The four-week forecast originates at the dataset cutoff (22 Nov 2026), not the c
 The ask-the-data helper is deliberately a deterministic, rule-based router over verified aggregate metrics, not an LLM. It supports one metric and a defined filter scope, refuses unsupported/ambiguous requests, and never executes arbitrary SQL or accesses raw records. No API key or external AI service is required. It can answer the examples on the app; the competition may award a chatbot bonus differently if it expects a generative model.
 
 The user must personally run and understand the code; independent student sign-off remains pending. Public dashboard deployment and final report are next.
+
+## Day 6 — Final report and comprehensive validation (26 Dec 2026)
+
+- [Final decision report (PDF, CFO memo on page 1)](reports/Zippto_Night_Owl_Report.pdf)
+- [Full rerun and environment summary](reports/day06_validation.json)
+- [Day 6 walkthrough and personal verification tasks](reports/day06_notes.md)
+
+All five test suites passed again against the original private dataset. The five analytical JSON outputs matched the previous values exactly; the regenerated dashboard data matched the committed snapshot byte-for-byte. The report includes the answer queries and two genuine AI errors corrected by tests. The student's personal verification is not yet confirmed.
+
+### Streamlit Community Cloud deployment
+The public repository contains the aggregate-only app and its dependencies, so no dataset upload or API key is needed. Use [Streamlit Community Cloud](https://share.streamlit.io/), connect GitHub, choose `skumar5605/Zippto-Night-Owl`, branch `main`, main file `app.py`, deploy, and confirm the app is public. Copy the actual generated URL only after opening it in a logged-out browser and exercising the filters. Local AppTest and HTTP health succeeded; public deployment is not claimed until the URL is verified.
+
+### Submission readiness
+Repository and report are prepared; dashboard hosting and independent student review are required before submission. The competition's official answer key is not available, so local validation is not official scoring. Do not publish the raw data.

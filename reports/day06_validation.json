@@ -1,0 +1,80 @@
+{
+  "date_ist": "2026-12-26",
+  "input_zip": "1797833337810-zippto_night_owl_v1.1.zip",
+  "dataset_sha256": "51695f151f550dbf3268389acac242c2fae7973002977125c353b34df342946e",
+  "python": "3.12.16",
+  "dependencies": {
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "streamlit": "1.69.0",
+    "plotly": "6.9.0"
+  },
+  "cleaning_test_passed": true,
+  "clean_delivered_orders": 316981,
+  "economic_tests": {
+    "sql_questions_cross_checked": 12,
+    "city_band_rows_cross_checked": 8,
+    "duplicate_count_reconciled": true,
+    "utc_count_reconciled": true,
+    "real_store_nights": 896,
+    "real_zero_order_nights": 0,
+    "total_night_store_cost_inr": 2060800.0,
+    "synthetic_deleted_order_count": 55,
+    "synthetic_zero_night_cost_retained_inr": 2300.0,
+    "synthetic_test_rolled_back": true,
+    "passed": true
+  },
+  "experiment_tests": {
+    "assigned_users": 42000,
+    "night_orders": 29343,
+    "arm_counts_and_costs_reconciled": true,
+    "randomization_diagnostics_checked": true,
+    "welch_user_effects_cross_checked": 5,
+    "clustered_ratio_effects_cross_checked": 2,
+    "weekly_intervals_cross_checked": 8,
+    "paired_user_novelty_contrast_checked": true,
+    "q12_reconciled": true,
+    "day2_margin_reconciled": true,
+    "passed": true
+  },
+  "dashboard_tests": {
+    "sql_slices_cross_checked": 12,
+    "all_repeat_lookup_keys_checked": 1620,
+    "store_drilldown_cross_checked": true,
+    "synthetic_empty_night_cost_retained": true,
+    "aggregate_snapshot_no_order_customer_rider_ids": true,
+    "min_orders_in_nonempty_cube_cell": 55,
+    "streamlit_initial_render": true,
+    "streamlit_filter_cases": 6,
+    "streamlit_store_selection": true,
+    "streamlit_exceptions": 0,
+    "passed": true
+  },
+  "bonus_tests": {
+    "cohort_counts_and_metrics_validated": true,
+    "randomized_cross_channel_effects_checked": 4,
+    "forecast_models_recomputed": 3,
+    "forecast_horizon_and_dates_verified": true,
+    "chat_sql_questions_checked": 4,
+    "chat_other_verified_answers": 4,
+    "chat_refusal_cases": 8,
+    "chat_ui_test_passed": true,
+    "mandatory_dashboard_regression": {
+      "streamlit_initial_render": true,
+      "streamlit_filter_cases": 6,
+      "streamlit_store_selection": true,
+      "streamlit_exceptions": 0
+    },
+    "passed": true
+  },
+  "five_regenerated_aggregate_json_reports_identical": true,
+  "dashboard_snapshot_byte_identical": true,
+  "local_streamlit_http_health": "ok",
+  "pdf_pages": 10,
+  "pdf_opened_rendered": true,
+  "public_dashboard_deployment": "not yet verified",
+  "competition_answer_key": "not provided",
+  "student_independent_verification": "pending",
+  "passed": true
+}
