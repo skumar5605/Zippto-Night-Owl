@@ -4,8 +4,8 @@
   "forecast_models_recomputed": 3,
   "forecast_horizon_and_dates_verified": true,
   "chat_sql_questions_checked": 4,
-  "chat_other_verified_answers": 4,
-  "chat_refusal_cases": 8,
+  "chat_other_verified_answers": 7,
+  "chat_refusal_cases": 13,
   "chat_ui_test_passed": true,
   "mandatory_dashboard_regression": {
     "streamlit_initial_render": true,
