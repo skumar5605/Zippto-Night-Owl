@@ -1,6 +1,31 @@
 # Zippto Night Owl
 
-Goal: assess the profitability and customer impact of late-night delivery (00:00 <= IST time < 04:00).
+[Live dashboard](https://zippto-night-owl-skumar5605.streamlit.app/) · [PDF report and CFO memo](reports/Zippto_Night_Owl_Report.pdf) · [12 answers with SQL](reports/answers.md) · [Verification notes](reports/day07_notes.md)
+
+**Night delivery lost ₹21.52 per order across 29,343 deliveries.** Day orders contributed ₹97.17 each. The night loss totaled ₹631,513.43 over the eight weeks from 28 September to 22 November 2026. All four cities recorded negative night contribution, ranging from −₹1.77 in Bengaluru to −₹52.14 in Hyderabad.
+
+Free delivery increased night orders per assigned user by 14.855% (95% CI 10.09% to 19.83%). Variable contribution fell by ₹12.48 per assigned user. Conversion rose by 0.35 percentage points, with a 95% CI from −0.43 to +1.14 points. The experiment measures the waiver under existing night service. It cannot tell us how closing night service would affect overall profits.
+
+**Recommendation** — End the blanket waiver, review overnight staffing in Hyderabad and Gurugram, and test a capped offer in Bengaluru. Track contribution per assigned user alongside demand.
+
+## Explore the results
+
+The Operations tab starts with all cities, night orders, weeks 9–16 and both experiment groups. Select Hyderabad to check 5,061 orders and −₹52.14 per order. Select a store for weekly detail. The experiment tab always covers all 42,000 assigned users.
+
+Night runs from 00:00 inclusive to 04:00 exclusive in IST. The full 16-week dataset contains 316,981 cleaned deliveries, of which 173,726 occurred since launch. The dashboard uses the latter period.
+
+## Run the dashboard without the private ZIP
+
+Tested with Python 3.12. From the repository root run
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+## Reproduce the analysis
+
+Keep the original ZIP private. Replace `path/to/dataset.zip` below with its location. Run the steps in order. The dashboard and bonus tests use the published aggregate files. Historical daily notes record the status on each development date.
 
 ## Run cleaning
 1. Install Python 3.10+ and run `pip install -r requirements.txt`.
@@ -13,8 +38,7 @@ The output has one row per delivered, non-test order. Refunds are attached to th
 
 The raw dataset and generated row-level outputs are excluded from this project archive and git until redistribution rights are confirmed.
 
-## Day 1 status
-Cleaning implemented and executed against the supplied dataset with validation. User reproduction and sign-off pending. See Day 2 below for progress. See reports/data_quality.json and reports/day01_notes.md.
+[Cleaning audit](reports/data_quality.json) · [Cleaning notes](reports/day01_notes.md)
 
 ## Day 2 — SQL and unit economics
 
@@ -36,7 +60,6 @@ The first command reuses Day 1's tested cleaning function (no competing cleaning
 
 Official net revenue follows the cost sheet: 22% × (GMV − discount) + delivery fee. The separate refund sensitivity scenario is not the official metric. The fixed-cost ledger represents all 896 eligible store-nights, independent of demand. All 12 answers and eight city-band rows matched the independent Pandas calculation; the empty-night simulation passed.
 
-Day 2 development is complete; user reproduction and sign-off remain pending. Experiment testing (M4) begins Day 3. Dashboard, full report and deployment are not complete.
 
 ## Day 3 — A/B experiment
 
@@ -52,7 +75,7 @@ python tests/check_experiment.py path/to/dataset.zip output
 - [Independent validation result](reports/day03_validation.json)
 - [User-level SQL](sql/experiment.sql)
 
-All 42,000 assigned customers are retained, including zero-order users. Frequency is the primary endpoint (Q12); secondary and weekly comparisons are exploratory. AOV and margin per order use ratios of group totals with user-clustered uncertainty. The program publishes only aggregate statistics, not user-level rows. Day 3 results and tests pass; student reproduction remains pending. Day 4 is the dashboard.
+All 42,000 assigned customers are retained, including zero-order users. Frequency is the primary endpoint (Q12); secondary and weekly comparisons are exploratory. AOV and margin per order use ratios of group totals with user-clustered uncertainty. The program publishes only aggregate statistics, not user-level rows.
 
 ## Day 4 — Interactive Streamlit dashboard
 
@@ -81,7 +104,6 @@ python tests/check_dashboard.py output/zippto.sqlite
 
 The data snapshot has 704 city/store/week/hour-band/group aggregate records and 1,620 exact repeat-rate lookup rows for the supported filter combinations. By design, no customer/order/rider IDs or raw rows are included. The cost ledger reconciles even if a store-night has no orders; the empty cost is assigned to experiment arms in proportion to their overall assigned-user counts. In the actual data there are no empty store-nights. The dashboard computes weighted ratios from totals (not arithmetic means of rates). Repeat rate is recalculated for the whole filtered slice via the exact lookup.
 
-Day 4: Streamlit AppTest passed initial rendering, six filter scenarios and store drill-down; independent SQL checks passed 12 slices, and local HTTP health returned OK. Public deployment and final submission remain pending. The public app will use the aggregate snapshot rather than requesting or storing the raw data. No public deployment is claimed.
 
 ## Day 5 — Bonus analyses and ask-the-data helper
 
@@ -104,7 +126,6 @@ The four-week forecast originates at the dataset cutoff (22 Nov 2026), not the c
 
 The ask-the-data helper is deliberately a deterministic, rule-based router over verified aggregate metrics, not an LLM. It supports one metric and a defined filter scope, refuses unsupported/ambiguous requests, and never executes arbitrary SQL or accesses raw records. No API key or external AI service is required. It can answer the examples on the app; the competition may award a chatbot bonus differently if it expects a generative model.
 
-The user must personally run and understand the code; independent student sign-off remains pending. Public dashboard deployment and final report are next.
 
 ## Day 6 — Final report and comprehensive validation (26 Dec 2026)
 
@@ -114,10 +135,10 @@ The user must personally run and understand the code; independent student sign-o
 
 All five test suites passed again against the original private dataset. The five analytical JSON outputs matched the previous values exactly; the regenerated dashboard data matched the committed snapshot byte-for-byte. The report includes the answer queries and two genuine AI errors corrected by tests. The student's personal verification is not yet confirmed.
 
-### Streamlit Community Cloud deployment
-**[Live Streamlit dashboard](https://zippto-night-owl-skumar5605.streamlit.app/)**
+## Final checks and AI assistance
 
-Deployed from `skumar5605/Zippto-Night-Owl`, branch `main`, main file `app.py`. The app opened successfully in the account-owner browser. Streamlit sharing explicitly showed “Make this app public” enabled. The default night dashboard displayed 29,343 orders, −₹21.52 contribution/order, 85.72% repeat rate and 80.31% on-time delivery; selecting Hyderabad yielded 5,061 orders and −₹52.14/order, matching the report. A separate logged-out/incognito test remains to be completed by the student. No raw data or API key was uploaded.
+Streamlit Community Cloud serves `app.py` from `main`. The owner session displayed the expected all-city and Hyderabad results. Separate signed-out access and independent student review remain unconfirmed. No official answer key was available.
 
-### Submission readiness
-Repository, report and hosted dashboard are prepared; logged-out link verification and independent student review are required before submission. The competition's official answer key is not available, so local validation is not official scoring. Do not publish the raw data.
+The final rerun reproduced the five analytical JSON files and the dashboard snapshot byte for byte. All 12 SQL queries matched the PDF after whitespace normalization. Dashboard tests covered 12 SQL comparisons, 1,620 repeat lookup keys, six UI filter cases and store selection.
+
+AI assisted with the analysis, implementation, testing and report. The [walkthrough](reports/day07_notes.md) documents the review process. In the final audit, asking about conversion lift returned frequency lift and an unsupported city at the start of a question could default to all cities. The rule-based helper now distinguishes these outcomes and rejects unsupported wording more conservatively. [Regression tests](tests/check_bonus.py) cover these cases. Use the displayed examples for supported phrasing.
