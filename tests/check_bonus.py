@@ -113,6 +113,16 @@ def verify(db):
         assert "full randomized population" in ask("experiment lift in Mumbai")
         assert "aggregate analytics" in ask("show raw order IDs")
         assert "Ask one supported metric" in ask("tell me a joke")
+        # Never substitute frequency for conversion or silently widen a filter.
+        conversion = ask("What is the free delivery conversion lift?")
+        assert "+0.35 percentage points" in conversion and "14.855%" not in conversion
+        assert "0.746706 vs control 0.650129" in ask("How many night orders per assigned user?")
+        assert "5,061" in ask("How many night orders in Hyd?")
+        assert "not supported" in ask("Pune night AOV")
+        assert "contiguous" in ask("How many night orders in week 9, 11?")
+        assert "night demand" in ask("Forecast day demand")
+        assert "ranking supports" in ask("Worst city for on-time delivery")
+        assert "Experiment readout" in ask("Free delivery AOV lift")
     # Verify mandatory operations interactions still work after adding tabs.
     ui=check_app()
     app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
@@ -123,7 +133,7 @@ def verify(db):
     assert any("4,555" in x.value and "Source:" in x.value for x in app.markdown)
     return {"cohort_counts_and_metrics_validated":True,"randomized_cross_channel_effects_checked":4,
             "forecast_models_recomputed":3,"forecast_horizon_and_dates_verified":True,
-            "chat_sql_questions_checked":4,"chat_other_verified_answers":4,"chat_refusal_cases":8,
+            "chat_sql_questions_checked":4,"chat_other_verified_answers":7,"chat_refusal_cases":13,
             "chat_ui_test_passed":True,"mandatory_dashboard_regression":ui,"passed":True}
 
 
