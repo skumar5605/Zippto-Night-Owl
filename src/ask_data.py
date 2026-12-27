@@ -57,17 +57,40 @@ def answer_question(question,cube,repeats,experiment,bonus):
         return "Enter one supported question of up to 250 characters."
     if re.search(r"\b(?:raw|customer ids?|order ids?|rider ids?|email|phone|password|delete|drop|insert|execute|update|api key)\b",q):
         return "I can answer aggregate analytics questions only. I cannot expose individual records or execute commands."
-    # Never silently broaden an unrecognized location into all cities.
-    known={str(c).lower() for c in cube.city.unique()}|{"bangalore","all","the","week","weeks","night","day","daytime",
-           "free","control","treatment","both","this","every","a","each","total","dataset","midnight",
-           "for","margin","profitability","contribution","orders","order","repeat","refund","gmv","aov"}
-    for candidate in re.findall(r"(?=\b(?:in|for|city)\s+([a-z]+)\b)",q):
-        if candidate not in known:
-            return "That location or filter is not supported. Use Bengaluru, Mumbai, Gurugram or Hyderabad."
+    # Only accept words we can interpret. An unknown city can appear anywhere.
+    aliases = {"bangalore": "bengaluru", "gurgaon": "gurugram", "bombay": "mumbai",
+               "blr": "bengaluru", "hyd": "hyderabad"}
+    q = re.sub(r"\b[a-z]+\b", lambda m: aliases.get(m[0], m[0]), q)
+    q = q.replace("free-delivery", "free delivery").replace("free_delivery", "free delivery")
+    q = re.sub(r"\bw(?=\d)", "week ", q)
+    q = q.replace("next 4 weeks", "next four weeks")
+    words = set(re.findall(r"[a-z]+", q))
+    known = set("""
+        a an the did does can you get compare between after at what is was were are how many show me give tell please calculate find
+        in for from to through of across by at with and all both city cities group groups
+        night nighttime midnight day daytime week weeks total count number delivered orders
+        order volume gross net gmv average value aov repeat rate customers customer on time
+        timely delivery refund refunds after contribution margin loss profitability per
+        free control treatment experiment lift frequency conversion assigned user users
+        worst most negative least profitable forecast predict demand next four do more
+        during than non full population since launch percentage percent
+    """.split())
+    known.update(str(c).lower() for c in cube.city.unique())
+    if words - known or any(not ch.isascii() and ch not in "–₹’" for ch in q):
+        return "Ask one supported metric. That location or filter is not supported. See the examples."
+    # A number outside a parsed range must never be silently ignored.
+    remainder = re.sub(r"\bweeks?\s*\d{1,2}(?:\s*(?:-|–|to|through)\s*(?:weeks?\s*)?\d{1,2})?\b", "", q)
+    leftover_week = re.search(r"\bweeks?\b", remainder) and not words & {"forecast", "predict"}
+    if re.search(r"\d", remainder) or leftover_week:
+        return "Specify one contiguous week range, for example weeks 9-12."
+    if "free" in words and "free delivery" not in q:
+        return "Specify free delivery or control for the experiment group."
     explicit_city=any(str(c).lower() in q for c in cube.city.unique()) or "bangalore" in q
     explicit_week=bool(re.search(r"\b(?:weeks?|w)\s*\d+",q))
     if "forecast" in q or "predict" in q:
-        if explicit_city or explicit_week or re.search(r"\b(?:control|treatment|free delivery|daytime|day orders|today|tomorrow|january|february|march|april|may|june|july|august|september|october|november|december)\b",q):
+        unsupported = {"day", "daytime", "gmv", "aov", "margin", "conversion", "repeat",
+                       "refund", "contribution", "lift", "control", "treatment", "free", "time"}
+        if explicit_city or explicit_week or words & unsupported:
             return "The verified forecast covers all-city night demand across both experiment groups only."
         f=bonus["forecast"]
         return (f"Forecast from the 22 Nov 2026 dataset cutoff: {f['future'][0]['forecast_orders']:,} night orders per week "
@@ -75,7 +98,7 @@ def answer_question(question,cube,repeats,experiment,bonus):
                 "Selected model: last observed week. This is not a live forecast or a guaranteed prediction. "
                 "Source: reports/bonus.json.")
     if ("night user" in q or "night customer" in q) and ("day" in q or "daytime" in q):
-        if explicit_city or explicit_week or "control" in q or "free delivery" in q:
+        if "treatment" in words or explicit_city or explicit_week or "control" in q or "free delivery" in q:
             return "The verified daytime cohort comparison covers the full assigned population and both periods only."
         b=bonus["behavior"]
         n=next(x for x in b["cohorts"] if x["cohort"]=="night_user")
@@ -83,11 +106,24 @@ def answer_question(question,cube,repeats,experiment,bonus):
         return (f"Across all assigned customers after launch, night users averaged {n['post_day_orders_per_user']:.4f} "
                 f"day orders/user; non-night users averaged {c['post_day_orders_per_user']:.4f}. "
                 "Nearly identical. This post-launch cohort comparison is descriptive, not causal. Source: reports/bonus.json.")
-    if "lift" in q and ("experiment" in q or "free delivery" in q or "frequency" in q):
+    if "per user" in q and "orders per user" not in q:
+        return "See Experiment readout for supported per-user outcomes."
+    if "lift" in words or "conversion" in words or "frequency" in words or re.search(r"orders per (?:assigned )?user", q):
+        if words & {"day", "daytime", "gmv", "aov", "margin", "repeat", "refund",
+                    "contribution", "loss", "time", "profitability", "value"}:
+            return "See Experiment readout for the supported night outcomes and their confidence intervals."
         if explicit_city or explicit_week:
             return "The verified ITT lift is for the full randomized population, not a city or week subgroup."
+        if "conversion" in words:
+            if "frequency" in words or "orders" in words:
+                return "Ask for conversion or frequency separately."
+            c = experiment["effects"]["converted"]
+            return (f"Night conversion: free delivery {c['treatment']:.2f}% vs control {c['control']:.2f}%. "
+                    f"Difference {c['difference']:+.2f} percentage points (95% CI "
+                    f"{c['ci_low']:.2f} to {c['ci_high']:.2f}, p={c['p_value']:.3f}). "
+                    "Full assigned population. Source: reports/experiment.json.")
         f=experiment["effects"]["night_orders"]
-        return (f"Full randomized population: night orders per assigned user increased {f['relative_lift_pct']:.3f}% "
+        return (f"Full randomized population: night orders per assigned user (free delivery {f['treatment']:.6f} vs control {f['control']:.6f}) increased {f['relative_lift_pct']:.3f}% "
                 f"(95% CI {f['relative_lift_ci_low']:.2f}% to {f['relative_lift_ci_high']:.2f}%). "
                 "This is the full-population ITT estimate, not a filtered subgroup effect. Source: reports/experiment.json.")
     if "after refunds" in q and ("margin" in q or "profit" in q):
@@ -99,6 +135,8 @@ def answer_question(question,cube,repeats,experiment,bonus):
     context=f"{city} cities" if city==ALL else city
     context+=f" · {band} hour band · {group} group · weeks {weeks[0]}–{weeks[1]}"
     if re.search(r"\b(?:worst|most negative|least profitable)\b",q) and "city" in q:
+        if words & {"aov", "gmv", "repeat", "time", "refund", "total", "count"}:
+            return "The city ranking supports contribution per order only."
         if city!=ALL:
             return "For worst-city ranking, choose all cities."
         selected=filter_orders(cube,city,band,group,weeks)
